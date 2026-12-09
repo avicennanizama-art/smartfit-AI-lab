@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartFit AI Lab | KKA × PJOK — UPT SMK Negeri 6 Luwu</title>
+  <style>
+    :root {
+      --bg-dark: #0b1120;
+      --bg-card: #131c31;
+      --bg-panel: #1b2640;
+      --border: #283655;
+      --primary: #10b981;
+      --primary-hover: #059669;
+      --accent: #06b6d4;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --code-bg: #070b14;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #112a3a 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 1.5rem 1rem;
+      text-align: center;
+    }
+
+    .badge-school {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--primary);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      padding: 0.25rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      margin-bottom: 0.6rem;
+    }
+
+    header h1 {
+      font-size: 1.9rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      background: linear-gradient(90deg, #34d399, #22d3ee);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    header p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      max-width: 680px;
+      margin: 0.35rem auto 0;
+    }
+
+    /* Navigation Tabs */
+    .nav-container {
+      max-width: 1120px;
+      margin: 1.5rem auto 0;
+      padding: 0 1rem;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.6rem;
+      background: var(--bg-card);
+      padding: 0.5rem;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      background: transparent;
+      color: var(--text-muted);
+      border: none;
+      padding: 0.85rem 1rem;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .tab-btn:hover {
+      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--primary), #0d9488);
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.3);
+    }
+
+    /* Main Content */
+    main {
+      max-width: 1120px;
+      margin: 1.5rem auto 3rem;
+      padding: 0 1rem;
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    @media (max-width: 820px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      .tabs { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.5rem;
+    }
+
+    .card h2 {
+      font-size: 1.15rem;
+      margin-bottom: 0.35rem;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .card-desc {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      margin-bottom: 1.25rem;
+    }
+
+    /* Form Elements */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .form-group.full {
+      grid-column: span 2;
+    }
+
+    label {
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: #cbd5e1;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 0.65rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--accent);
+    }
+
+    /* Result Metrics */
+    .metrics-box {
+      margin-top: 1.25rem;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.1rem;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.9rem;
+    }
+
+    .metric-item {
+      background: rgba(11, 17, 32, 0.55);
+      padding: 0.8rem;
+      border-radius: 10px;
+      border-left: 3px solid var(--primary);
+    }
+
+    .metric-item.cyan {
+      border-left-color: var(--accent);
+    }
+
+    .metric-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .metric-value {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-top: 0.15rem;
+    }
+
+    .metric-sub {
+      font-size: 0.8rem;
+      margin-top: 0.2rem;
+      font-weight: 600;
+    }
+
+    /* Code Block */
+    .code-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #162038;
+      padding: 0.6rem 1rem;
+      border-radius: 10px 10px 0 0;
+      border: 1px solid var(--border);
+      border-bottom: none;
+      font-size: 0.82rem;
+      color: #94a3b8;
+    }
+
+    .btn-copy {
+      background: var(--accent);
+      color: #06131f;
+      border: none;
+      padding: 0.3rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-copy:hover {
+      opacity: 0.9;
+    }
+
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 0 0 10px 10px;
+      padding: 1rem;
+      overflow-x: auto;
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 0.85rem;
+      color: #e2e8f0;
+      line-height: 1.55;
+    }
+
+    .py-kw { color: #38bdf8; font-weight: bold; }
+    .py-str { color: #34d399; }
+    .py-num { color: #fbbf24; }
+    .py-com { color: #64748b; font-style: italic; }
+
+    /* Simulator SVG */
+    .sim-stage {
+      background: radial-gradient(circle at center, #16233b 0%, #090e1a 100%);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+    }
+
+    .hud-overlay {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      font-family: monospace;
+      font-size: 0.82rem;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+
+    svg#poseCanvas {
+      width: 100%;
+      max-width: 360px;
+      height: 290px;
+    }
+
+    .controls-row {
+      display: flex;
+      gap: 0.6rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-mode {
+      flex: 1;
+      padding: 0.6rem 1rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-panel);
+      color: var(--text-main);
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-mode.active {
+      background: var(--accent);
+      color: #07131e;
+      border-color: var(--accent);
+    }
+
+    .btn-action {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      padding: 0.65rem 1.1rem;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .slider-box {
+      margin: 1rem 0;
+      background: var(--bg-panel);
+      padding: 1rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      margin-top: 0.5rem;
+      accent-color: var(--primary);
+    }
+
+    .status-banner {
+      padding: 0.85rem 1rem;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      margin-top: 0.8rem;
+      border: 1px solid transparent;
+    }
+
+    .status-good {
+      background: rgba(16, 185, 129, 0.15);
+      border-color: rgba(16, 185, 129, 0.45);
+      color: #6ee7b7;
+    }
+
+    .status-warn {
+      background: rgba(245, 158, 11, 0.15);
+      border-color: rgba(245, 158, 11, 0.45);
+      color: #fcd34d;
+    }
+
+    /* Quiz Section */
+    .quiz-container {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .quiz-progress {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background: var(--bg-panel);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 1.5rem;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      width: 12.5%;
+      transition: width 0.3s ease;
+    }
+
+    .question-text {
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin-bottom: 1.2rem;
+      color: #ffffff;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .option-btn {
+      text-align: left;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 0.9rem 1.1rem;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: #223050;
+    }
+
+    .option-btn.correct {
+      background: rgba(16, 185, 129, 0.2);
+      border-color: var(--primary);
+      color: #a7f3d0;
+    }
+
+    .option-btn.wrong {
+      background: rgba(239, 68, 68, 0.2);
+      border-color: var(--danger);
+      color: #fecaca;
+    }
+
+    .explanation-box {
+      margin-top: 1rem;
+      padding: 0.95rem;
+      border-radius: 10px;
+      background: rgba(6, 182, 212, 0.12);
+      border: 1px solid rgba(6, 182, 212, 0.35);
+      font-size: 0.9rem;
+      color: #cffafe;
+      display: none;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="badge-school">UPT SMK NEGERI 6 LUWU • KOLABORASI KKA × PJOK</div>
+    <h1>SmartFit AI Lab</h1>
+    <p>Laboratorium Interaktif Pemrograman Python, Computer Vision Pose Tracking, dan Analisis Kebugaran Jasmani</p>
+  </header>
+
+  <div class="nav-container">
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" onclick="switchTab('tab-biometrik', this)">
+        📊 1. Kalkulator Biometrik & Python
+      </button>
+      <button class="tab-btn" onclick="switchTab('tab-simulator', this)">
+        🦾 2. Simulator AI Pose Tracking
+      </button>
+      <button class="tab-btn" onclick="switchTab('tab-kuis', this)">
+        🧠 3. Kuis Terpadu KKA × PJOK
+      </button>
+    </nav>
+  </div>
+
+  <main>
+    <!-- ==================== TAB 1: BIOMETRIK & PYTHON ==================== -->
+    <section id="tab-biometrik" class="tab-panel active">
+      <div class="grid-2">
+        <div class="card">
+          <h2>📋 Input Data Biometrik Siswa</h2>
+          <p class="card-desc">Masukkan data fisik untuk menghitung Indeks Massa Tubuh (IMT) dan Zona Denyut Nadi Latihan secara otomatis.</p>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="namaSiswa">Nama Siswa</label>
+              <input type="text" id="namaSiswa" value="Andi Pratama" oninput="updateBiometrik()" />
+            </div>
+            <div class="form-group">
+              <label for="kelasSiswa">Kelas / Jurusan</label>
+              <select id="kelasSiswa" onchange="updateBiometrik()">
+                <option value="X TJKT">X TJKT</option>
+                <option value="XI TJKT">XI TJKT</option>
+                <option value="XII TJKT">XII TJKT</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="beratBadan">Berat Badan (kg)</label>
+              <input type="number" id="beratBadan" value="62" min="25" max="200" oninput="updateBiometrik()" />
+            </div>
+            <div class="form-group">
+              <label for="tinggiBadan">Tinggi Badan (cm)</label>
+              <input type="number" id="tinggiBadan" value="168" min="100" max="230" oninput="updateBiometrik()" />
+            </div>
+            <div class="form-group">
+              <label for="usiaSiswa">Usia (tahun)</label>
+              <input type="number" id="usiaSiswa" value="16" min="12" max="60" oninput="updateBiometrik()" />
+            </div>
+            <div class="form-group">
+              <label for="nadiIstirahat">Nadi Istirahat (bpm)</label>
+              <input type="number" id="nadiIstirahat" value="72" min="40" max="130" oninput="updateBiometrik()" />
+            </div>
+          </div>
+
+          <div class="metrics-box">
+            <div class="metric-item">
+              <div class="metric-label">Indeks Massa Tubuh (IMT)</div>
+              <div class="metric-value" id="hasilIMT">21.97</div>
+              <div class="metric-sub" id="kategoriIMT" style="color: #34d399;">Normal (Ideal)</div>
+            </div>
+            <div class="metric-item cyan">
+              <div class="metric-label">Denyut Nadi Maksimal (DNM)</div>
+              <div class="metric-value" id="hasilDNM">204 bpm</div>
+              <div class="metric-sub" id="zonaLatihan" style="color: #22d3ee;">Zona Kardio: 143–173 bpm</div>
+            </div>
+            <div class="metric-item full" style="grid-column: span 2; border-left-color: #f59e0b;">
+              <div class="metric-label">Rekomendasi Program PJOK</div>
+              <div class="metric-sub" id="rekomendasiPJOK" style="color: #f8fafc; font-weight: 500; margin-top: 0.3rem;">
+                Pertahankan kebugaran dengan kombinasi latihan aerobik (jogging 20–30 menit) dan penguatan otot inti (squat & push-up 3 set).
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>🐍 Kode Python Tersinkronisasi</h2>
+          <p class="card-desc">Perhatikan bagaimana input formulir di samping diterjemahkan ke dalam struktur percabangan <code>if-elif-else</code> Python.</p>
+
+          <div class="code-header">
+            <span>smartfit_biometrik.py</span>
+            <button class="btn-copy" onclick="copyPythonCode()">Salin Kode</button>
+          </div>
+          <pre id="pythonOutput"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: SIMULATOR AI POSE TRACKING ==================== -->
+    <section id="tab-simulator" class="tab-panel">
+      <div class="grid-2">
+        <div class="card">
+          <h2>🎥 Visualisasi Computer Vision (Titik Sendi SVG)</h2>
+          <p class="card-desc">Simulasi deteksi kerangka tubuh (*pose estimation*) untuk mengevaluasi sudut sendi gerakan olahraga secara real-time.</p>
+
+          <div class="controls-row">
+            <button class="btn-mode active" id="btnModeSquat" onclick="setExercise('squat')">🏋️ Mode Squat</button>
+            <button class="btn-mode" id="btnModePushup" onclick="setExercise('pushup')">💪 Mode Push-Up</button>
+            <button class="btn-action" id="btnAutoPlay" onclick="toggleAutoSim()">▶ Auto-Simulasi</button>
+          </div>
+
+          <div class="sim-stage">
+            <div class="hud-overlay">
+              <span id="hudModel">MODEL: POSE-NET v2.1</span>
+              <span id="hudReps">REPS: 0</span>
+            </div>
+            <svg id="poseCanvas" viewBox="0 0 360 280" aria-label="Visualisasi sendi gerakan"></svg>
+          </div>
+
+          <div class="slider-box">
+            <div style="display:flex; justify-content:space-between; font-size:0.88rem; font-weight:600;">
+              <span>Kedalaman Gerakan (Fase)</span>
+              <span id="angleReadout" style="color:var(--accent);">Sudut Sendi: 170°</span>
+            </div>
+            <input type="range" id="poseSlider" min="0" max="100" value="15" oninput="updatePoseFromSlider()" />
+          </div>
+
+          <div id="poseFeedback" class="status-banner status-warn">
+            Posisi Awal: Siap melakukan gerakan. Turunkan badan secara terkontrol.
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>⚙️ Logika AI & Biomekanika PJOK</h2>
+          <p class="card-desc">Bagaimana AI membaca koordinat titik sendi <code>(x, y)</code> dan menghitung sudut menggunakan vektor trigonometri.</p>
+
+          <div class="metrics-box" style="margin-top:0; margin-bottom:1.2rem;">
+            <div class="metric-item">
+              <div class="metric-label">Sendi Utama Dipantau</div>
+              <div class="metric-value" id="monitoredJoint" style="font-size:1.05rem;">Pinggul – Lutut – Engkel</div>
+            </div>
+            <div class="metric-item cyan">
+              <div class="metric-label">Target Sudut Ideal</div>
+              <div class="metric-value" id="targetAngle" style="font-size:1.05rem;">80° – 100°</div>
+            </div>
+          </div>
+
+          <div class="code-header">
+            <span>pose_angle_detector.py (Logika MediaPipe)</span>
+          </div>
+          <pre id="poseCodeOutput"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: KUIS INTERAKTIF ==================== -->
+    <section id="tab-kuis" class="tab-panel">
+      <div class="card quiz-container">
+        <div class="quiz-progress">
+          <span id="quizCounter">Soal 1 dari 8</span>
+          <span id="quizScoreBadge" style="color: var(--primary); font-weight: 700;">Skor: 0</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="quizProgressFill"></div>
+        </div>
+
+        <div id="quizBody">
+          <div class="question-text" id="questionText">Memuat pertanyaan...</div>
+          <div class="options-list" id="optionsList"></div>
+          <div class="explanation-box" id="explanationBox"></div>
+
+          <div style="margin-top: 1.3rem; display: flex; justify-content: flex-end;">
+            <button class="btn-action" id="btnNextQuestion" style="display:none;" onclick="nextQuestion()">
+              Soal Berikutnya →
+            </button>
+          </div>
+        </div>
+
+        <div id="quizResult" style="display:none; text-align:center; padding: 1.5rem 0;">
+          <h2 style="justify-content:center; font-size:1.5rem; margin-bottom:0.5rem;">🎉 Evaluasi Selesai!</h2>
+          <p style="color:var(--text-muted); margin-bottom:1rem;">Hasil pemahaman integrasi Koding/AI dan PJOK Anda:</p>
+          <div style="font-size:2.6rem; font-weight:800; color:var(--primary); margin-bottom:0.5rem;" id="finalScoreText">0 / 100</div>
+          <p id="finalGradeText" style="margin-bottom:1.5rem; font-weight:600;"></p>
+          <button class="btn-action" onclick="restartQuiz()">🔄 Ulangi Kuis</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Dikembangkan untuk Pembelajaran Kolaboratif KKA & PJOK • <strong>UPT SMK Negeri 6 Luwu</strong>
+  </footer>
+
+  <script>
+    /* ==================== NAVIGATION TABS ==================== */
+    function switchTab(tabId, btnEl) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+      btnEl.classList.add('active');
+    }
+
+    /* ==================== TAB 1: BIOMETRIK & PYTHON ==================== */
+    let rawPythonCode = "";
+
+    function updateBiometrik() {
+      const nama = document.getElementById('namaSiswa').value.trim() || "Siswa";
+      const kelas = document.getElementById('kelasSiswa').value;
+      const bb = parseFloat(document.getElementById('beratBadan').value) || 60;
+      const tbCm = parseFloat(document.getElementById('tinggiBadan').value) || 165;
+      const usia = parseInt(document.getElementById('usiaSiswa').value) || 16;
+      const nadi = parseInt(document.getElementById('nadiIstirahat').value) || 70;
+
+      const tbMeter = tbCm / 100;
+      const imt = bb / (tbMeter * tbMeter);
+      const imtFixed = imt.toFixed(2);
+
+      let kategori = "";
+      let warna = "#34d399";
+      let saran = "";
+
+      if (imt < 18.5) {
+        kategori = "Kurus (Underweight)";
+        warna = "#38bdf8";
+        saran = "Tingkatkan asupan nutrisi berprotein dan lakukan latihan kekuatan beban tubuh (push-up, squat) 3x seminggu.";
+      } else if (imt < 25.0) {
+        kategori = "Normal (Ideal)";
+        warna = "#34d399";
+        saran = "Pertahankan kebugaran dengan kombinasi latihan aerobik (jogging 20–30 menit) dan penguatan otot inti.";
+      } else if (imt < 30.0) {
+        kategori = "Berat Badan Berlebih";
+        warna = "#fbbf24";
+        saran = "Fokus pada latihan kardio intensitas sedang (jalan cepat, bersepeda) 30–40 menit secara rutin.";
+      } else {
+        kategori = "Obesitas";
+        warna = "#f87171";
+        saran = "Mulai dengan aktivitas low-impact (jalan kaki, renang) secara bertahap dan konsultasikan pola makan seimbang.";
+      }
+
+      const dnm = 220 - usia;
+      const zonaBawah = Math.round(dnm * 0.70);
+      const zonaAtas = Math.round(dnm * 0.85);
+
+      document.getElementById('hasilIMT').textContent = imtFixed;
+      const katEl = document.getElementById('kategoriIMT');
+      katEl.textContent = kategori;
+      katEl.style.color = warna;
+
+      document.getElementById('hasilDNM').textContent = `${dnm} bpm`;
+      document.getElementById('zonaLatihan').textContent = `Zona Kardio (70–85%): ${zonaBawah}–${zonaAtas} bpm`;
+      document.getElementById('rekomendasiPJOK').textContent = saran;
+
+      rawPythonCode = `# Program Analisis Biometrik KKA x PJOK - UPT SMKN 6 Luwu
+nama = "${nama}"
+kelas = "${kelas}"
+berat_kg = ${bb}
+tinggi_cm = ${tbCm}
+usia = ${usia}
+nadi_istirahat = ${nadi}
+
+# 1. Hitung Indeks Massa Tubuh (IMT)
+tinggi_m = tinggi_cm / 100
+imt = berat_kg / (tinggi_m ** 2)
+
+# 2. Klasifikasi Status Gizi & Kebugaran
+if imt < 18.5:
+    status = "Kurus (Underweight)"
+elif imt < 25.0:
+    status = "Normal (Ideal)"
+elif imt < 30.0:
+    status = "Berat Badan Berlebih"
+else:
+    status = "Obesitas"
+
+# 3. Hitung Zona Denyut Nadi Latihan (Kardio 70% - 85%)
+dnm = 220 - usia
+zona_min = int(dnm * 0.70)
+zona_max = int(dnm * 0.85)
+
+print(f"Siswa: {nama} ({kelas})")
+print(f"IMT  : {imt:.2f} -> {status}")
+print(f"Target Nadi Kardio: {zona_min} - {zona_max} bpm")`;
+
+      const highlighted = rawPythonCode
+        .replace(/(#.*)/g, '<span class="py-com">$1</span>')
+        .replace(/\b(if|elif|else|print)\b/g, '<span class="py-kw">$1</span>')
+        .replace(/(".*?")/g, '<span class="py-str">$1</span>');
+
+      document.getElementById('pythonOutput').innerHTML = highlighted;
+    }
+
+    function copyPythonCode() {
+      navigator.clipboard.writeText(rawPythonCode).then(() => {
+        const btn = document.querySelector('.btn-copy');
+        btn.textContent = "Tersalin! ✓";
+        setTimeout(() => btn.textContent = "Salin Kode", 1800);
+      });
+    }
+
+    /* ==================== TAB 2: SIMULATOR AI POSE TRACKING ==================== */
+    let currentExercise = 'squat';
+    let autoSimInterval = null;
+    let simDirection = 1;
+    let repCount = 0;
+    let reachedBottom = false;
+
+    function setExercise(mode) {
+      currentExercise = mode;
+      repCount = 0;
+      reachedBottom = false;
+      document.getElementById('hudReps').textContent = `REPS: ${repCount}`;
+      document.getElementById('btnModeSquat').classList.toggle('active', mode === 'squat');
+      document.getElementById('btnModePushup').classList.toggle('active', mode === 'pushup');
+
+      if (mode === 'squat') {
+        document.getElementById('monitoredJoint').textContent = "Pinggul – Lutut – Engkel";
+        document.getElementById('targetAngle').textContent = "80° – 105°";
+      } else {
+        document.getElementById('monitoredJoint').textContent = "Bahu – Siku – Pergelangan";
+        document.getElementById('targetAngle').textContent = "75° – 95°";
+      }
+
+      document.getElementById('poseSlider').value = 15;
+      updatePoseFromSlider();
+    }
+
+    function toggleAutoSim() {
+      const btn = document.getElementById('btnAutoPlay');
+      if (autoSimInterval) {
+        clearInterval(autoSimInterval);
+        autoSimInterval = null;
+        btn.textContent = "▶ Auto-Simulasi";
+      } else {
+        btn.textContent = "⏸ Jeda Simulasi";
+        autoSimInterval = setInterval(() => {
+          const slider = document.getElementById('poseSlider');
+          let val = parseInt(slider.value) + (simDirection * 4);
+          if (val >= 95) { val = 95; simDirection = -1; }
+          if (val <= 10) { val = 10; simDirection = 1; }
+          slider.value = val;
+          updatePoseFromSlider();
+        }, 70);
+      }
+    }
+
+    function calcAngle(A, B, C) {
+      const AB = Math.hypot(B.x - A.x, B.y - A.y);
+      const BC = Math.hypot(B.x - C.x, B.y - C.y);
+      const AC = Math.hypot(C.x - A.x, C.y - A.y);
+      const cosB = (AB * AB + BC * BC - AC * AC) / (2 * AB * BC);
+      const clamped = Math.max(-1, Math.min(1, cosB));
+      return Math.round(Math.acos(clamped) * (180 / Math.PI));
+    }
+
+    function updatePoseFromSlider() {
+      const t = parseInt(document.getElementById('poseSlider').value) / 100; // 0 to 1
+      const svg = document.getElementById('poseCanvas');
+      let head, shoulder, hip, knee, ankle, elbow, wrist, angle, isIdeal, feedbackMsg;
+
+      if (currentExercise === 'squat') {
+        ankle = { x: 195, y: 245 };
+        knee  = { x: 195 + t * 28, y: 185 + t * 12 };
+        hip   = { x: 185 - t * 48, y: 125 + t * 58 };
+        shoulder = { x: 188 - t * 22, y: 65 + t * 52 };
+        head  = { x: shoulder.x + 4, y: shoulder.y - 24 };
+        elbow = { x: shoulder.x + 28, y: shoulder.y + 18 };
+        wrist = { x: elbow.x + 26, y: elbow.y - 6 };
+
+        angle = calcAngle(hip, knee, ankle);
+        isIdeal = angle >= 78 && angle <= 108;
+
+        if (isIdeal) {
+          feedbackMsg = `✅ SQUAT IDEAL (${angle}°): Paha sejajar lantai, punggung tegak!`;
+          reachedBottom = true;
+        } else if (angle > 108) {
+          feedbackMsg = `⬇️ TURUNKAN PINGGUL (${angle}°): Tekuk lutut lebih dalam hingga mendekati 90°.`;
+          if (reachedBottom && angle > 155) {
+            repCount++;
+            reachedBottom = false;
+            document.getElementById('hudReps').textContent = `REPS: ${repCount}`;
+          }
+        } else {
+          feedbackMsg = `⚠️ TERLALU RENDAH (${angle}°): Jaga stabilitas lutut agar tidak melewati ujung kaki.`;
+        }
+
+        const jointColor = isIdeal ? '#10b981' : '#f59e0b';
+        svg.innerHTML = `
+          <line x1="40" y1="248" x2="320" y2="248" stroke="#334155" stroke-width="3" stroke-dasharray="6 4"/>
+          <line x1="${shoulder.x}" y1="${shoulder.y}" x2="${hip.x}" y2="${hip.y}" stroke="#38bdf8" stroke-width="6" stroke-linecap="round"/>
+          <line x1="${hip.x}" y1="${hip.y}" x2="${knee.x}" y2="${knee.y}" stroke="${jointColor}" stroke-width="6" stroke-linecap="round"/>
+          <line x1="${knee.x}" y1="${knee.y}" x2="${ankle.x}" y2="${ankle.y}" stroke="${jointColor}" stroke-width="6" stroke-linecap="round"/>
+          <line x1="${shoulder.x}" y1="${shoulder.y}" x2="${elbow.x}" y2="${elbow.y}" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/>
+          <line x1="${elbow.x}" y1="${elbow.y}" x2="${wrist.x}" y2="${wrist.y}" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="${head.x}" cy="${head.y}" r="14" fill="none" stroke="#38bdf8" stroke-width="3"/>
+          ${[shoulder, hip, knee, ankle].map(pt => `<circle cx="${pt.x}" cy="${pt.y}" r="6" fill="#ffffff" stroke="${jointColor}" stroke-width="3"/>`).join('')}
+          <text x="${knee.x + 14}" y="${knee.y}" fill="#ffffff" font-size="13" font-family="monospace" font-weight="bold">${angle}°</text>
+        `;
+      } else {
+        // Push-up mode
+        ankle = { x: 65, y: 235 };
+        wrist = { x: 265, y: 238 };
+        const drop = t * 52;
+        shoulder = { x: 255, y: 145 + drop };
+        hip      = { x: 162, y: 188 + drop * 0.55 };
+        elbow    = { x: 242 - t * 24, y: 192 + drop * 0.45 };
+        head     = { x: shoulder.x + 26, y: shoulder.y - 10 };
+
+        angle = calcAngle(shoulder, elbow, wrist);
+        isIdeal = angle >= 72 && angle <= 98;
+
+        if (isIdeal) {
+          feedbackMsg = `✅ PUSH-UP IDEAL (${angle}°): Dada mendekati lantai, tubuh membentuk garis lurus!`;
+          reachedBottom = true;
+        } else if (angle > 98) {
+          feedbackMsg = `⬇️ TEKUK SIKU (${angle}°): Turunkan dada perlahan hingga sudut siku ±90°.`;
+          if (reachedBottom && angle > 150) {
+            repCount++;
+            reachedBottom = false;
+            document.getElementById('hudReps').textContent = `REPS: ${repCount}`;
+          }
+        } else {
+          feedbackMsg = `⚠️ SUDUT SIKU SEMPIT (${angle}°): Dorong tubuh kembali ke posisi plank atas.`;
+        }
+
+        const jointColor = isIdeal ? '#10b981' : '#f59e0b';
+        svg.innerHTML = `
+          <line x1="35" y1="242" x2="325" y2="242" stroke="#334155" stroke-width="3" stroke-dasharray="6 4"/>
+          <line x1="${ankle.x}" y1="${ankle.y}" x2="${hip.x}" y2="${hip.y}" stroke="#38bdf8" stroke-width="6" stroke-linecap="round"/>
+          <line x1="${hip.x}" y1="${hip.y}" x2="${shoulder.x}" y2="${shoulder.y}" stroke="#38bdf8" stroke-width="6" stroke-linecap="round"/>
+          <line x1="${shoulder.x}" y1="${shoulder.y}" x2="${elbow.x}" y2="${elbow.y}" stroke="${jointColor}" stroke-width="6" stroke-linecap="round"/>
+          <line x1="${elbow.x}" y1="${elbow.y}" x2="${wrist.x}" y2="${wrist.y}" stroke="${jointColor}" stroke-width="6" stroke-linecap="round"/>
+          <circle cx="${head.x}" cy="${head.y}" r="13" fill="none" stroke="#38bdf8" stroke-width="3"/>
+          ${[ankle, hip, shoulder, elbow, wrist].map(pt => `<circle cx="${pt.x}" cy="${pt.y}" r="6" fill="#ffffff" stroke="${jointColor}" stroke-width="3"/>`).join('')}
+          <text x="${elbow.x - 36}" y="${elbow.y - 8}" fill="#ffffff" font-size="13" font-family="monospace" font-weight="bold">${angle}°</text>
+        `;
+      }
+
+      document.getElementById('angleReadout').textContent = `Sudut Sendi: ${angle}°`;
+      const fbEl = document.getElementById('poseFeedback');
+      fbEl.textContent = feedbackMsg;
+      fbEl.className = `status-banner ${isIdeal ? 'status-good' : 'status-warn'}`;
+
+      const poseCode = `# Deteksi Sudut Gerakan ${currentExercise.toUpperCase()} dengan AI Vision
+sudut_sendi = ${angle}  # Dihitung dari koordinat keypoint (x, y)
+status_ideal = ${isIdeal ? 'True' : 'False'}
+
+if 75 <= sudut_sendi <= 105:
+    feedback = "Postur Ideal - Hitung 1 Repetisi"
+elif sudut_sendi > 105:
+    feedback = "Turunkan posisi tubuh lebih dalam"
+else:
+    feedback = "Dorong kembali ke posisi awal"
+
+print(f"Sudut: {sudut_sendi}° | Status: {feedback}")`;
+
+      document.getElementById('poseCodeOutput').innerHTML = poseCode
+        .replace(/(#.*)/g, '<span class="py-com">$1</span>')
+        .replace(/\b(if|elif|else|print|True|False)\b/g, '<span class="py-kw">$1</span>')
+        .replace(/(".*?")/g, '<span class="py-str">$1</span>');
+    }
+
+    /* ==================== TAB 3: KUIS TERPADU KKA x PJOK ==================== */
+    const quizData = [
+      {
+        q: "Dalam pemrograman Python untuk menghitung Indeks Massa Tubuh (IMT), tinggi badan dalam sentimeter (cm) harus dikonversi ke meter terlebih dahulu menggunakan operasi...",
+        options: [
+          "tinggi_m = tinggi_cm * 100",
+          "tinggi_m = tinggi_cm / 100",
+          "tinggi_m = tinggi_cm ** 2",
+          "tinggi_m = tinggi_cm % 100"
+        ],
+        answer: 1,
+        exp: "1 meter sama dengan 100 cm, sehingga tinggi dalam cm dibagi 100 sebelum dikuadratkan pada rumus IMT = BB / (TB_m²)."
+      },
+      {
+        q: "Seorang siswa SMK berusia 17 tahun ingin berlatih pada Zona Kardio (70% dari Denyut Nadi Maksimal). Berapakah target denyut nadinya?",
+        options: [
+          "122 bpm",
+          "142 bpm",
+          "165 bpm",
+          "185 bpm"
+        ],
+        answer: 1,
+        exp: "Denyut Nadi Maksimal (DNM) = 220 - 17 = 203 bpm. Target 70% = 0.70 × 203 = 142,1 bpm (±142 bpm)."
+      },
+      {
+        q: "Teknologi Kecerdasan Artifisial yang digunakan untuk mengenali titik-titik sendi tubuh manusia melalui kamera saat melakukan gerakan squat disebut...",
+        options: [
+          "Natural Language Processing (NLP)",
+          "Computer Vision — Pose Estimation",
+          "Sentiment Analysis",
+          "Optical Character Recognition (OCR)"
+        ],
+        answer: 1,
+        exp: "Pose Estimation pada Computer Vision mendeteksi koordinat keypoint kerangka tubuh (bahu, pinggul, lutut, engkel) secara real-time."
+      },
+      {
+        q: "Saat melakukan gerakan squat yang benar menurut prinsip biomekanika PJOK, berapakah kisaran sudut tekukan lutut ideal pada fase bawah?",
+        options: [
+          "160° – 180°",
+          "130° – 150°",
+          "80° – 100°",
+          "20° – 40°"
+        ],
+        answer: 2,
+        exp: "Sudut lutut sekitar 80°–100° (paha sejajar lantai) melatih otot quadriceps dan gluteus secara optimal tanpa membebani sendi secara berlebihan."
+      },
+      {
+        q: "Struktur kontrol Python manakah yang paling tepat digunakan untuk mengelompokkan nilai IMT ke dalam beberapa kategori (Kurus, Normal, Berlebih, Obesitas)?",
+        options: [
+          "Perulangan for i in range()",
+          "Percabangan if - elif - else",
+          "Fungsi input()",
+          "Tipe data boolean"
+        ],
+        answer: 1,
+        exp: "Percabangan majemuk if - elif - else digunakan untuk mengevaluasi beberapa rentang kondisi secara berurutan."
+      },
+      {
+        q: "Otot utama (prime mover) yang dilatih saat melakukan gerakan push-up dengan postur tubuh lurus adalah...",
+        options: [
+          "Otot dada (pectoralis major) dan trisep",
+          "Otot betis (gastrocnemius)",
+          "Otot paha belakang (hamstring)",
+          "Otot leher (trapezius atas)"
+        ],
+        answer: 0,
+        exp: "Push-up berfokus pada kekuatan otot dada (pectoralis major), bahu depan (deltoid anterior), dan lengan belakang (triceps brachii)."
+      },
+      {
+        q: "Dalam sistem AI penghitung repetisi otomatis, mengapa sistem memerlukan dua ambang batas sudut (sudut bawah dan sudut atas)?",
+        options: [
+          "Agar kamera tidak cepat panas",
+          "Untuk memastikan satu siklus gerakan turun dan naik selesai sempurna sebelum skor bertambah",
+          "Untuk mengubah warna latar belakang layar",
+          "Agar data tidak tersimpan di memori"
+        ],
+        answer: 1,
+        exp: "Logika state machine (turun ke sudut ideal lalu kembali ke posisi awal) mencegah penghitungan ganda saat gerakan belum tuntas."
+      },
+      {
+        q: "Perangkat wearable (smartwatch) yang memantau detak jantung siswa saat pelajaran PJOK memanfaatkan kombinasi teknologi...",
+        options: [
+          "Sensor optik (PPG) dan Internet of Things (IoT)",
+          "Sensor kelembaban tanah dan pompa air",
+          "Sensor ultrasonik jarak jauh",
+          "Printer thermal dan scanner barcode"
+        ],
+        answer: 0,
+        exp: "Smartwatch menggunakan sensor optik Photoplethysmography (PPG) untuk membaca aliran darah dan mengirimkan data kebugaran melalui ekosistem IoT."
+      }
+    ];
+
+    let currentQ = 0;
+    let score = 0;
+    let answered = false;
+
+    function loadQuestion() {
+      answered = false;
+      const item = quizData[currentQ];
+      document.getElementById('quizCounter').textContent = `Soal ${currentQ + 1} dari ${quizData.length}`;
+      document.getElementById('quizProgressFill').style.width = `${((currentQ + 1) / quizData.length) * 100}%`;
+      document.getElementById('questionText').textContent = item.q;
+
+      const list = document.getElementById('optionsList');
+      list.innerHTML = "";
+      item.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'option-btn';
+        btn.textContent = `${String.fromCharCode(65 + idx)}. ${opt}`;
+        btn.onclick = () => selectAnswer(idx, btn);
+        list.appendChild(btn);
+      });
+
+      const expBox = document.getElementById('explanationBox');
+      expBox.style.display = 'none';
+      document.getElementById('btnNextQuestion').style.display = 'none';
+    }
+
+    function selectAnswer(selectedIdx, btnEl) {
+      if (answered) return;
+      answered = true;
+      const item = quizData[currentQ];
+      const allBtns = document.querySelectorAll('.option-btn');
+
+      allBtns.forEach((b, i) => {
+        b.disabled = true;
+        if (i === item.answer) b.classList.add('correct');
+      });
+
+      if (selectedIdx === item.answer) {
+        score += 12.5;
+        document.getElementById('quizScoreBadge').textContent = `Skor: ${Math.round(score)}`;
+      } else {
+        btnEl.classList.add('wrong');
+      }
+
+      const expBox = document.getElementById('explanationBox');
+      expBox.innerHTML = `<strong>Pembahasan:</strong> ${item.exp}`;
+      expBox.style.display = 'block';
+      document.getElementById('btnNextQuestion').style.display = 'inline-block';
+    }
+
+    function nextQuestion() {
+      currentQ++;
+      if (currentQ < quizData.length) {
+        loadQuestion();
+      } else {
+        document.getElementById('quizBody').style.display = 'none';
+        document.getElementById('quizResult').style.display = 'block';
+        const finalVal = Math.round(score);
+        document.getElementById('finalScoreText').textContent = `${finalVal} / 100`;
+        document.getElementById('finalGradeText').textContent =
+          finalVal >= 80 ? "Luar biasa! Pemahaman konsep KKA dan PJOK sangat kuat." :
+          finalVal >= 60 ? "Cukup baik! Terus latih analisis logika kode dan biomekanika." :
+          "Tetap semangat! Coba eksplorasi kembali Tab 1 dan Tab 2 lalu ulangi kuis.";
+      }
+    }
+
+    function restartQuiz() {
+      currentQ = 0;
+      score = 0;
+      document.getElementById('quizScoreBadge').textContent = "Skor: 0";
+      document.getElementById('quizResult').style.display = 'none';
+      document.getElementById('quizBody').style.display = 'block';
+      loadQuestion();
+    }
+
+    // Inisialisasi saat halaman dibuka
+    updateBiometrik();
+    updatePoseFromSlider();
+    loadQuestion();
+  </script>
+</body>
+</html>
